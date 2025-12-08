@@ -19,7 +19,6 @@ class AddNote: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemYellow
         title = "ADD Note"
         // Do any additional setup after loading the view.
         

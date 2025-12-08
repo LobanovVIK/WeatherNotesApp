@@ -13,11 +13,18 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     @IBOutlet weak var tableNote: UITableView!
     
     // Сервис погоды тест
-       let weatherService = WeatherService()
+    //let weatherService = WeatherService()
+    
+    private var notes: [Note] = []
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        loadNotes()
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .green
+        
         title = "Weather Notes"
         // Do any additional setup after loading the view.
         
@@ -26,13 +33,14 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         
         setupNavigationBar()
         setupTableView()
-        
+        loadNotes()
         // 🔹 Запуск запроса для теста
          //     fetchWeatherTest()
         
         let notes = NotesStorage.shared.getNotes()
         print(notes)
     }
+    
     
     // все по внешнему виду
     private func setupNavigationBar() {
@@ -63,14 +71,25 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-         return 10 // пока нет данных
+        notes.count
      }
      
      func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+         let note = notes[indexPath.row]
 
-         let cell = tableView.dequeueReusableCell(withIdentifier: "NoteCell", for: indexPath)
-         cell.textLabel?.text = "" // временный текст
-         return cell
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "NoteCell", for: indexPath) as? NoteCell else {
+                return UITableViewCell()
+            }
+
+            cell.titleLabel.text = note.title
+            cell.dateLabel.text = note.date
+            cell.timeLabel.text = note.time
+            cell.tempLabel.text = "\(note.temperature)°C"
+
+            // Погода
+            cell.weatherImageView.image = UIImage(named: note.icon)
+            return cell
+         
      }
     
     
@@ -97,24 +116,18 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         }
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    func fetchWeatherTest() {
-           weatherService.getWeatherForKyiv { weather in
-               DispatchQueue.main.async {
-                   if let weather = weather {
-                   } else {
-                       print("❌ Не удалось получить погоду")
-                   }
-               }
-           }
+    private func loadNotes() {
+           notes = NotesStorage.shared.getNotes()
+           tableNote.reloadData()
        }
+    
+    
+    
+    
+    
+    
+    
+
     
 // конец класса
 }
