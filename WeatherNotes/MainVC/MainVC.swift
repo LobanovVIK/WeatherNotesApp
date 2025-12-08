@@ -12,6 +12,8 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     @IBOutlet weak var tableNote: UITableView!
     
+    // Сервис погоды тест
+       let weatherService = WeatherService()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,6 +23,10 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         
         setupNavigationBar()
         setupTableView()
+        
+        // 🔹 Запуск запроса для теста
+              fetchWeatherTest()
+        
     }
     
     // все по внешнему виду
@@ -87,6 +93,19 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     
     
+    
+    
+    
+    func fetchWeatherTest() {
+           weatherService.getWeatherForKyiv { weather in
+               DispatchQueue.main.async {
+                   if let weather = weather {
+                   } else {
+                       print("❌ Не удалось получить погоду")
+                   }
+               }
+           }
+       }
     
 // конец класса
 }
