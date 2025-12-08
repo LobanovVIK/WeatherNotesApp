@@ -1,4 +1,4 @@
-//
+//09-20
 //  MainVC.swift
 //  WeatherNotes
 //
@@ -92,7 +92,18 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
          
      }
     
-    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+
+        let note = notes[indexPath.row]
+
+        // Инициализация контроллера из сториборда
+        let storyboard = UIStoryboard(name: "NoteDetails", bundle: nil)
+        if let detailVC = storyboard.instantiateViewController(withIdentifier: "NoteDetails") as? NoteDetails {
+            detailVC.note = note // передаём выбранную заметку
+            navigationController?.pushViewController(detailVC, animated: true)
+        }
+    }
     
     // MARK: - Actions
     // экшин кнопки
