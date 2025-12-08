@@ -1,0 +1,92 @@
+//
+//  MainVC.swift
+//  WeatherNotes
+//
+//  Created by Lobanov Viktor on 08.12.2025.
+//
+
+import UIKit
+
+class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
+
+    
+    @IBOutlet weak var tableNote: UITableView!
+    
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .green
+        title = "Weather Notes"
+        // Do any additional setup after loading the view.
+        
+        setupNavigationBar()
+        setupTableView()
+    }
+    
+    // все по внешнему виду
+    private func setupNavigationBar() {
+           //  Title
+           title = "Weather Notes"
+           
+           //  Кнопка "+"
+           let addButton = UIBarButtonItem(
+               barButtonSystemItem: .add,
+               target: self,
+               action: #selector(addNoteTapped)
+           )
+           navigationItem.rightBarButtonItem = addButton
+           
+           //  Сегмент для темы
+           let items = ["☀️", "🌙"]
+           let themeSegment = UISegmentedControl(items: items)
+           themeSegment.selectedSegmentIndex = traitCollection.userInterfaceStyle == .dark ? 1 : 0
+           themeSegment.addTarget(self, action: #selector(themeChanged(_:)), for: .valueChanged)
+           navigationItem.leftBarButtonItem = UIBarButtonItem(customView: themeSegment)
+       }
+    
+    // MARK: - TableView Setup
+        private func setupTableView() {
+            tableNote.delegate = self
+            tableNote.dataSource = self
+            tableNote.register(UINib(nibName: "NoteCell", bundle: nil), forCellReuseIdentifier: "NoteCell")
+        }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+         return 10 // пока нет данных
+     }
+     
+     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+
+         let cell = tableView.dequeueReusableCell(withIdentifier: "NoteCell", for: indexPath)
+         cell.textLabel?.text = "" // временный текст
+         return cell
+     }
+    
+    
+    
+    // MARK: - Actions
+    // экшин кнопки
+    @objc private func addNoteTapped() {
+        // тут будет переход
+        print("Add note tapped")
+    }
+    
+    // переключение темы  - потом в отдельный Мэнеджер
+    @objc private func themeChanged(_ sender: UISegmentedControl) {
+        let style: UIUserInterfaceStyle = sender.selectedSegmentIndex == 0 ? .light : .dark
+
+        if let windowScene = view.window?.windowScene {
+            for window in windowScene.windows {
+                window.overrideUserInterfaceStyle = style
+            }
+        }
+    }
+
+    
+    
+    
+    
+    
+    
+// конец класса
+}
