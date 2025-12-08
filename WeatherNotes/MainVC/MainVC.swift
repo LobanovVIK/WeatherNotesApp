@@ -21,12 +21,17 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
         title = "Weather Notes"
         // Do any additional setup after loading the view.
         
+        // убирает надпись предыдущего окна  
+        navigationItem.backButtonTitle = ""
+        
         setupNavigationBar()
         setupTableView()
         
         // 🔹 Запуск запроса для теста
-              fetchWeatherTest()
+         //     fetchWeatherTest()
         
+        let notes = NotesStorage.shared.getNotes()
+        print(notes)
     }
     
     // все по внешнему виду
@@ -75,6 +80,10 @@ class MainVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     @objc private func addNoteTapped() {
         // тут будет переход
         print("Add note tapped")
+        let storyboard = UIStoryboard(name: "AddNote", bundle: nil)
+        let vc = storyboard.instantiateViewController(withIdentifier: "AddNote")
+          
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     // переключение темы  - потом в отдельный Мэнеджер
